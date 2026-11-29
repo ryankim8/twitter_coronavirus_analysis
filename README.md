@@ -36,7 +36,7 @@ python3 src/reduce.py --input_paths outputs/*.country --output_path reduced.coun
 python3 src/visualize.py --input_path reduced.lang --key '#coronavirus'
 python3 src/visualize.py --input_path reduced.country --key '#coronavirus'
 ````
-Keep the quotes around the hashtag, or the shell treats `#` as a comment. Any hashtag in the `hashtags` file works.
+_Keep the quotes around the hashtag, or the shell treats `#` as a comment. Any hashtag in the `hashtags` file works._
 
 **5. Plot daily usage of several hashtags across the year**
 ````
