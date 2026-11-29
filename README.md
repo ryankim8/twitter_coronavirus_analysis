@@ -16,14 +16,14 @@ _Side note: The raw tweet dataset is on a private Ubuntu server, so the map step
 ## How to run it
 
 **1. Clone the repo**
-`
+``
 git clone https://github.com/ryankim8/twitter_coronavirus.git
-`
+``
 
 **2. Install matplotlib**
-`
+``
 pip install matplotlib
-`
+``
 
 **3. Reduce the daily map results into yearly totals**
 `
