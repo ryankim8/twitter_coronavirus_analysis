@@ -131,3 +131,6 @@ dmypy.json
 # vim
 *.swo 
 *.swp
+reduced.lang
+reduced.country
+logs/
