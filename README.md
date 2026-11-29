@@ -12,8 +12,8 @@ runs it on all 366 days in parallel using `nohup` and `&`.
 - **Alternative reduce:** `src/alternative_reduce.py` plots daily usage of any specified hashtag across the year.
 
 _Side notes:_
-_1. The raw tweet dataset is on a private Ubuntu server, so the map step can only run there. However, `outputs/` contains the map results from `run_maps.sh` / `map.py`, so everything from step 3 onward can be run on any computer._
-_2. (Matching rule): A tweet counts toward a hashtag if the hashtag appears anywhere in its text (case-insensitive). So `#coronavirus` also counts variants like `#coronavirus2020`, and `#corona` also counts every `#coronavirus` tweet. Exact matching of hashtags would give stricter counts._
+1. The raw tweet dataset is on a private Ubuntu server, so the map step can only run there. However, `outputs/` contains the map results from `run_maps.sh` / `map.py`, so everything from step 3 onward can be run on any computer.
+2. (Matching rule): A tweet counts toward a hashtag if the hashtag appears anywhere in its text (case-insensitive). So `#coronavirus` also counts variants like `#coronavirus2020`, and `#corona` also counts every `#coronavirus` tweet. Exact matching of hashtags would give stricter counts.
 
 ## How to run it
 
