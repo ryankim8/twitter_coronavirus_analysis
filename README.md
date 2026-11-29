@@ -42,7 +42,11 @@ Keep the quotes around the hashtag, or the shell treats `#` as a comment. Any ha
 ````
 python3 src/alternative_reduce.py '#coronavirus' '#covid19' '#코로나바이러스'
 ````
-Add `--log` for a log-scale y-axis if one hashtag is much smaller than the others. Korean hashtags need a Korean font installed (such as Noto Sans CJK KR), or the characters will show as boxes.
+
+**Optional: Add `--log` for a log-scale y-axis if hashtags seem smaller due to differing languages**
+````
+python3 src/alternative_reduce.py '#coronavirus' '#covid19' '#코로나바이러스' --log
+````
 
 ## Results
 
