@@ -107,3 +107,6 @@ python3 src/alternative_reduce.py '#coronavirus' '#covid19' '#코로나바이러
 
 ### Daily usage of 3 example hashtags in 2020
 ![](img/alternative_reduce.png)
+
+### Testing the Log Graph
+![](alternative_reduce_log.png)
