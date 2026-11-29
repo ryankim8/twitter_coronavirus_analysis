@@ -21,8 +21,13 @@ git clone https://github.com/ryankim8/twitter_coronavirus.git
 ````
 
 **2. Install matplotlib**
+Windows:
 ````
 pip install matplotlib
+````
+Linux:
+````
+sudo apt install matplotlib
 ````
 
 **3. Reduce the daily map results into yearly totals**
