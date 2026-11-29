@@ -20,6 +20,7 @@ _Side note: The raw tweet dataset is on a private Ubuntu server, so the map step
 git clone https://github.com/ryankim8/twitter_coronavirus.git
 ````
 
+
 **2. Install matplotlib**
 
 Windows:
@@ -31,11 +32,13 @@ Linux:
 sudo apt install python3-matplotlib
 ````
 
+
 **3. Reduce the daily map results into yearly totals**
 ````
 python3 src/reduce.py --input_paths outputs/*.lang --output_path reduced.lang
 python3 src/reduce.py --input_paths outputs/*.country --output_path reduced.country
 ````
+
 
 **4. Make bar charts for a hashtag**
 ````
@@ -44,10 +47,12 @@ python3 src/visualize.py --input_path reduced.country --key '#coronavirus'
 ````
 _Keep the quotes around the hashtag, or the shell treats `#` as a comment. Any hashtag in the `hashtags` file works._
 
+
 **5. Plot daily usage of several hashtags across the year**
 ````
 python3 src/alternative_reduce.py '#coronavirus' '#covid19' '#코로나바이러스'
 ````
+
 
 **Optional: Add `--log` for a log-scale y-axis if hashtags seem smaller due to differing languages**
 ````
