@@ -12,7 +12,7 @@ args = parser.parse_args()
 import os
 import json
 import matplotlib
-matplotlib.use('Agg')  # no display on the server; draw straight to a file
+matplotlib.use('Agg')  # no display on the server so draw straight to a file
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.ticker import FuncFormatter

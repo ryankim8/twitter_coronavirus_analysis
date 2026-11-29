@@ -45,8 +45,7 @@ for filename in sorted(os.listdir(args.input_folder)):
     with open(os.path.join(args.input_folder, filename)) as f:
         day = json.load(f)
 
-    # every matching tweet is counted once under its language,
-    # so adding up the languages gives the total for that day
+    # every matching tweet is counted once under its language, so adding up the languages gives the total for that day
     for hashtag in hashtags:
         counts[hashtag][date] = sum(day.get(hashtag, {}).values())
 
