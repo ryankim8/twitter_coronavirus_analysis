@@ -108,5 +108,6 @@ python3 src/alternative_reduce.py '#coronavirus' '#covid19' '#코로나바이러
 ### Daily usage of 3 example hashtags in 2020
 ![](img/alternative_reduce.png)
 
-### Testing the Log Graph
+### Daily usage of 3 example hashtags in 2020 (--log)
 ![](alternative_reduce_log.png)
+_On the log scale, the #코로나바이러스 line appears broken because days with zero tweets can't be plotted (log of 0 is undefined), leaving gaps._
