@@ -19,7 +19,7 @@ from matplotlib.ticker import FuncFormatter
 
 # use a font that has Korean characters, if one is installed
 installed = {f.name for f in font_manager.fontManager.ttflist}
-for name in ['Noto Sans CJK KR', 'Noto Sans CJK JP', 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans KR', 'NanumGothic', 'UnDotum']:
+for name in ['Noto Sans CJK KR', 'Noto Sans CJK JP', 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans KR', 'Malgun Gothic', 'NanumGothic', 'UnDotum']:
     if name in installed:
         plt.rcParams['font.family'] = [name, 'DejaVu Sans']
         break

@@ -1,4 +1,4 @@
-## Coronavirus Twitter Analysis
+# Coronavirus Twitter Analysis
 
 Analysis of ~1.1 billion geotagged tweets from 2020 to track how coronavirus hashtags spread on social media, using a MapReduce approach in
 Python.
@@ -15,23 +15,56 @@ _Side note: The raw tweet dataset is on a private Ubuntu server, so the map step
 
 ## How to run it
 
+### Windows (cmd)
+
 **1. Clone the repo**
 ````
-git clone https://github.com/ryankim8/twitter_coronavirus.git
+git clone https://github.com/ryankim8/twitter_coronavirus_analysis.git
+cd twitter_coronavirus_analysis
 ````
 
-
 **2. Install matplotlib**
-
-Windows:
 ````
 pip install matplotlib
 ````
-Linux:
+_Korean text uses Malgun Gothic, which comes with Windows, so no extra font download is needed._
+
+**3. Reduce the daily map results into yearly totals**
 ````
-sudo apt install python3-matplotlib
+python src/reduce.py --input_paths outputs/*.lang --output_path reduced.lang
+python src/reduce.py --input_paths outputs/*.country --output_path reduced.country
 ````
 
+**4. Make bar charts for a hashtag**
+````
+python src/visualize.py --input_path reduced.lang --key "#coronavirus"
+python src/visualize.py --input_path reduced.country --key "#coronavirus"
+````
+_Use double quotes around the hashtag because cmd does not treat single quotes as quotes. Any hashtag in the `hashtags` file works._
+
+**5. Plot daily usage of several hashtags across the year**
+````
+python src/alternative_reduce.py "#coronavirus" "#covid19" "#코로나바이러스"
+````
+
+**Optional: Add `--log` for a log-scale y-axis so hashtags with far fewer tweets don't look flat**
+````
+python src/alternative_reduce.py "#coronavirus" "#covid19" "#코로나바이러스" --log
+````
+
+### Linux
+
+**1. Clone the repo**
+````
+git clone https://github.com/ryankim8/twitter_coronavirus_analysis.git
+cd twitter_coronavirus_analysis
+````
+
+**2. Install matplotlib and a Korean font**
+````
+sudo apt install python3-matplotlib fonts-noto-cjk
+````
+_The font (`fonts-noto-cjk`) is needed so Korean hashtags like `#코로나바이러스` show up in the plots instead of empty boxes._
 
 **3. Reduce the daily map results into yearly totals**
 ````
@@ -39,22 +72,19 @@ python3 src/reduce.py --input_paths outputs/*.lang --output_path reduced.lang
 python3 src/reduce.py --input_paths outputs/*.country --output_path reduced.country
 ````
 
-
 **4. Make bar charts for a hashtag**
 ````
 python3 src/visualize.py --input_path reduced.lang --key '#coronavirus'
 python3 src/visualize.py --input_path reduced.country --key '#coronavirus'
 ````
-_Keep the quotes around the hashtag, or the shell treats `#` as a comment. Any hashtag in the `hashtags` file works._
-
+_Any hashtag in the `hashtags` file works._
 
 **5. Plot daily usage of several hashtags across the year**
 ````
 python3 src/alternative_reduce.py '#coronavirus' '#covid19' '#코로나바이러스'
 ````
 
-
-**Optional: Add `--log` for a log-scale y-axis if hashtags seem smaller due to differing languages**
+**Optional: Add `--log` for a log-scale y-axis so hashtags with far fewer tweets don't look flat**
 ````
 python3 src/alternative_reduce.py '#coronavirus' '#covid19' '#코로나바이러스' --log
 ````
